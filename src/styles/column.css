@@ -350,6 +350,21 @@ select.fx-input {
   height: 100%;
 }
 
+/* Apri recente: icona piccola accanto al nome */
+.fx-recent-btn {
+  flex: none;
+  width: var(--ctl-h);
+  min-width: var(--ctl-h);
+  height: var(--ctl-h);
+  margin-left: var(--space-1);
+  padding: 0;
+  color: var(--muted);
+}
+
+.fx-btn.fx-recent-btn.is-active {
+  color: var(--accent);
+}
+
 /* il nome del foglio: un clic per cambiarlo */
 .fx-name {
   max-width: min(32vw, 420px);

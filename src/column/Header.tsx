@@ -3,6 +3,7 @@
 // in un cerchietto, sta nell'angolo in alto a destra sul Mac e accanto al nome altrove. Sullo stesso fondo del
 // testo, fa anche da barra del titolo. Tabula e Palimpsestus stanno sui bordi; il resto per nome (⌘K).
 import { useEffect, useRef, useState } from 'react';
+import { History } from 'lucide-react';
 import { useColumn, sheetTitle } from './store';
 import { WindowControls, customTitleBar } from './WindowControls';
 import { isMac } from './keys';
@@ -66,6 +67,16 @@ function Unsaved() {
   ) : null;
 }
 
+/** Apri recente: l'orologio accanto al nome apre il pannello dei pezzi scritti di recente. */
+function RecentButton() {
+  const on = useColumn((s) => s.app.panel === 'sheets');
+  return (
+    <CmdButton id="panel.sheets" className="fx-recent-btn" pressed={on}>
+      <History size={15} />
+    </CmdButton>
+  );
+}
+
 /** "?" in un cerchietto: apre e chiude il foglio delle scorciatoie in basso. */
 function HelpButton() {
   const on = useUi((s) => s.shortcuts);
@@ -85,6 +96,7 @@ export function Header({ bare = false }: { bare?: boolean }) {
       <div className="fx-header__left" data-tauri-drag-region>
         {!bare && <SheetName />}
         {!bare && <Unsaved />}
+        {!bare && <RecentButton />}
         {!bare && !isMac && <HelpButton />}
       </div>
       {/* centrato sulla finestra intera, non sullo spazio rimasto */}

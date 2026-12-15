@@ -11,7 +11,7 @@ export const it: Record<string, string> = {
   'win.restore': 'Ripristina',
   'win.close': 'Chiudi',
 
-  'cmd.panel.sheets': 'Pezzi',
+  'cmd.panel.sheets': 'Apri recente',
   'cmd.panel.index': 'Rundown',
   'cmd.palette.open': 'Cerca o comando',
   'cmd.sheet.rename': 'Rinomina',
